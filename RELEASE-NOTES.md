@@ -1,5 +1,17 @@
 # Release notes
 
+## v1.0.3: Go 1.27.5
+
+A security maintenance release. Scan is built with Go 1.27.5, which fixes
+seven standard-library advisories, six of them in code Scan uses: an HTTP/1
+server crash (GO-2026-6859), CPU and memory use in HTTP/2, IDNA, media-type and
+JSON handling (GO-2026-7052, -7051, -7037, -7038), and an HTTP/2 connection
+reused across targets behind an HTTPS proxy (GO-2026-7049). It also updates the
+Go libraries (`golang.org/x/crypto` 0.61, `pgx` 5.13, `modernc.org/sqlite`
+1.64) and the Docker image now installs Alpine's security updates when it is
+built. Nothing else changes. Upgrade by running
+`sudo ./crestera-scan-linux-amd64 service install` with the new binary.
+
 ## v1.0.2: Go 1.27.3
 
 A security maintenance release. Scan is built with Go 1.27.3, which adds a
